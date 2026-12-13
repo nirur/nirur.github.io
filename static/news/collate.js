@@ -18,8 +18,7 @@ var parse, parseh;
     parse = (txt => parser.parseFromString(txt, 'text/xml'));
     parseh = (txt => parser.parseFromString(txt, 'text/html'));
 }
-const getr = (e, t) => e.querySelector(t);
-const get = (e, t) => getr(e, t)?.textContent;
+const get = (e, t) => QSL(e, t)?.textContent;
 const deiter = (l => l.reduce((r, v) => [...r, v], []));
 const Jn = 3;
 
@@ -65,7 +64,7 @@ function petty_elm(elm) {
     ret.rel = "noopener noreferrer";
     ret.target = "_blank";
     ret.innerHTML = `
-    <div class='t_h'>${elm.piece}</div>
+    <h2>${elm.piece}</h2>
  ` + media + `
     <p>${elm.pieced}</p>
     <p>
@@ -73,14 +72,14 @@ function petty_elm(elm) {
     <span>${pdt}</span>
     <span>${elm.series}</span>
 </p>`;
-    for (var lk of ret.querySelectorAll('a')) {
+    for (var lk of QSLA(ret, 'a')) {
         lk.target = '_blank';
     }
-    var fig = ret.querySelector('figure');
+    var fig = QSL(ret, 'figure');
     if (fig) {
         fig.replaceWith(fig.firstChild);
     }
-    var img = ret.querySelector('img');
+    var img = QSL(ret, 'img');
     if (img) {
         img.removeAttribute('width');
         img.removeAttribute('height');
@@ -90,7 +89,7 @@ function petty_elm(elm) {
 }
 function petty_nav(name, sel, ttl) {
     return `
-<a${sel ? ' id="vws"' : ''} class='hide blanklk' href='news?page=${name}' >
+<a${sel ? ' id="vws"' : ''} class='hide' href='news?page=${name}' >
     ${ttl}
 </a>`;
 }
@@ -113,11 +112,11 @@ function algo(el, rank) {
 }
 
 function info(el, sc) {
-    var mediap = getr(el, 'enclosure, content');
+    var mediap = QSL(el, 'enclosure, content');
     var ret = {
         piece: petty_line(get(el, 'title')),
         pieced: petty_line(get(el, 'description, encoded, summary')),
-        piecel: petty_line(get(el, 'link') || getr(el, 'link')?.getAttribute('href')),
+        piecel: petty_line(get(el, 'link') || QSL(el, 'link')?.getAttribute('href')),
         media: mediap?.getAttribute('url'),
         mediat: (mediap?.getAttribute('type')?.startsWith('audio') ? 'audio' : 'img'),
         dt: new Date(get(el, 'pubDate, updated')),
@@ -126,7 +125,7 @@ function info(el, sc) {
         color: sc.color,
         raw: el,
         weight: sc.weight,
-        auth: el.querySelectorAll('creator').values().map(
+        auth: QSLA(el, 'creator').values().map(
             e => petty_line(e.textContent)
         ).join('; '),
         tex: sc.tex,
@@ -170,7 +169,7 @@ async function coll_source(sc, rules = []) {
     if (res == null)
         return [];
     res = parse(res);
-    res = res.querySelectorAll('item, entry')
+    res = QSLA(res, 'item, entry')
         .values()
         .map(e => info(e, sc))
     res = deiter(res);
@@ -257,6 +256,7 @@ async function coll_feed(feed, ELEM, rules = []) {
             if (eof[2].tex)
                 texing.push(eof[1]);
         }
+        await MJ_LOADED;
         MathJax.typesetPromise(texing);
     });
 }
@@ -292,18 +292,16 @@ async function collect(lay, ELEM) {
     views.forEach((v, i) => coll_view(v, clss[i], ELEM, rules));
 }
 
-window.onload = (() => {
-    document.querySelector('#chv').innerHTML +=
-        Object.keys(LAYS)
-            .map(key => petty_nav(key, key == rpage, LAYS[key].title))
-            .join('')
-        + petty_nav('about', rpage == 'about', 'About')
-        + `</nav>`;
-    if (rpage == 'about') {
-        document.querySelector('#about').hidden = false;
-    } else {
-        page = LAYS[args.page];
-        const tba = document.querySelector('#content');
-        collect(page, tba);
-    }
-});
+DQSL('#second').innerHTML +=
+    Object.keys(LAYS)
+        .map(key => petty_nav(key, key == rpage, LAYS[key].title))
+        .join('')
+    + petty_nav('about', rpage == 'about', 'About')
+    + `</nav>`;
+if (rpage == 'about') {
+    DQSL('#about').hidden = false;
+} else {
+    page = LAYS[args.page];
+    const tba = DQSL('#content');
+    collect(page, tba);
+}

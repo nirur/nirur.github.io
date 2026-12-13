@@ -138,17 +138,6 @@ const sources = {
             sports: ['rsssportsfeed', 'Sports'],
         }
     }),
-    mw: c1({
-        name: 'MarketWatch',
-        url: (w => 'https://feeds.content.dowjones.io/public/rss/' + w),
-        color: colors('green', 1),
-        main: {
-            top: ['mw_topstories', null], // not great, whiny letters
-            rt: ['mw_realtimeheadlines', 'Real-time'],
-            brk: ['mw_bulletins', 'Breaking'],
-            urt: ['mw_marketpulse', 'Ultra real-time'],
-        }
-    }),
     nyt: c1({
         name: 'NYT',
         url: (w => 'https://rss.nytimes.com/services/xml/rss/nyt/' + w + ".xml"),
@@ -209,22 +198,36 @@ const sources = {
             hth: ['healthcare', 'Healthcare'],
         }
     }),
-    yahoo: c1({
-        name: 'Yahoo',
-        url: (w => `https://${w}.yahoo.com/rss/economy`),
-        color: colors('green', 1),
-        main: {
-            fin: ['finance', 'Finance'],
-        }
-    }),
-    barr: c1({
-        name: "Barron\'s",
-        url: (w => w),
-        color: colors('green', 0),
-        main: {
-            pod: ['https://video-api.shdsvc.dowjones.io/api/podcasts/feed/barron%27s%20live%20conference%20calls', "live podcast"],
-        }
-    }),
+    fin: {
+        yahoo: c1({
+            // Link has gone inactive. Do not use
+            name: 'Yahoo',
+            url: (w => `https://${w}.yahoo.com/rss/economy`),
+            color: colors('green', 1),
+            main: {
+                fin: ['finance', 'Finance'],
+            }
+        }),
+        barr: c1({
+            name: "Barron\'s",
+            url: (w => w),
+            color: colors('green', 0),
+            main: {
+                pod: ['https://video-api.shdsvc.dowjones.io/api/podcasts/feed/barron%27s%20live%20conference%20calls', "live podcast"],
+            }
+        }),
+        mw: c1({
+            name: 'MarketWatch',
+            url: (w => 'https://feeds.content.dowjones.io/public/rss/' + w),
+            color: colors('green', 1),
+            main: {
+                top: ['mw_topstories', null], // not great, whiny letters
+                rt: ['mw_realtimeheadlines', 'Real-time'],
+                brk: ['mw_bulletins', 'Breaking'],
+                urt: ['mw_marketpulse', 'Ultra real-time'],
+            }
+        }),
+    },
     ebsco: c1({
         // A new alert/feed must be created yearly
         name: 'EBSCO',
@@ -362,6 +365,32 @@ const sources = {
             colors('purple', 0),
         )
     },
+    hw: {
+        crunch: new Source(
+            'https://techcrunch.com/feed/',
+            'TechCrunch',
+            colors('red', 0),
+        ),
+        powup: c1({
+            name: 'TechPowerUp',
+            url: (w => 'https://www.techpowerup.com/rss/'+w),
+            color: colors('red', 1),
+            main: {
+                news: ['News', 'news'],
+                rev: ['Reviews', 'reviews'],
+            }
+        }),
+        pcmag: new Source(
+            'https://www.pcmag.com/feeds/rss/latest',
+            'PCMag',
+            colors('red', 0),
+        ),
+        toms: new Source(
+            'https://www.tomshardware.com/feeds.xml',
+            "Tom's Hardware",
+            colors('red', 0),
+        ),
+    },
     ars: new Source(
         'http://feeds.arstechnica.com/arstechnica/index/',
         'Ars Technica',
@@ -482,7 +511,12 @@ const sources = {
                 21: [21, null],
                 25: [25, null],
             }
-        })
+        }),
+        sjpd: new Source( // not in use
+            'https://www.sjpd.org/Home/Components/RssFeeds/RssFeed/View?id=1',
+            'SJPD',
+            colors('white'),
+        ),
     },
     aaas: c1({
         name: 'AAAS / Science.org',
@@ -500,22 +534,24 @@ const sources = {
     }),
     /* TODO:
      *  - AAAS / science.org
-     *  - techcrunch: https://techcrunch.com/feed/
      *  - more arxiv
-     *  - decide on autoblog.com
-     *  - decide on *.pnr.ouryahoo.com
-     *  - decide on *.search.yahoo.com
-     *  - decide on *.search.aol.com
-     *  - decide on *.onesearch.com
-     *  - decide on *.verizonmedia.com
-     *  - decide on *.publishing.oath.com
-     *  - decide on *.oath.com
-     *  - decide on csp.yahoo.com/beacon/csp
-     *  - add nasdaq, sp_global, maybe cnn finance?
-     *  - https://feeds.finance.yahoo.com/rss/2.0/headline?s=aapl
-     *      change `aapl` to any other ticker. can also be set to `us` to get
-     *      us news
+     *  - yf:
+     *      - decide on autoblog.com
+     *      - decide on *.pnr.ouryahoo.com
+     *      - decide on *.search.yahoo.com
+     *      - decide on *.search.aol.com
+     *      - decide on *.onesearch.com
+     *      - decide on *.verizonmedia.com
+     *      - decide on *.publishing.oath.com
+     *      - decide on *.oath.com
+     *      - decide on csp.yahoo.com/beacon/csp
+     *      - add nasdaq, sp_global, maybe cnn finance?
+     *      - https://feeds.finance.yahoo.com/rss/2.0/headline?s=aapl
+     *          change `aapl` to any other ticker. can also be set to `us` to get
+     *          us news
+     *  - barchart has rss!!
      *  - CJ Quines. Find website on https://otis.evanchen.cc/yearbook/page/5/
+     *  - DCR / MKBHD
      *
      * Decided against:
      *  - zbMATH is CloudFlare blocked
@@ -538,6 +574,7 @@ sources.local.sj.sn = new Source(
 sources.ebsco.atl.color = colors('blue', 0);
 sources.local.tino.ctd.url = ktn('dim6q9ijcq251c16kvy3zcf1eatjw3a5kf3mow2y');
 sources.local.tino.ctd.name = 'KtN > Cupertino Today';
+sources.nyt.home.weight *= 4;
 var safesl = ((ls, n) => (n < ls.length) ? ls.slice(0, n) : ls)
 var limn = (n => (ls => safesl(ls, n)));
 var last = (ls => [ls[ls.length - 1]]);
@@ -628,100 +665,55 @@ sources.scotus.postproc = (l => {
     return l;
 });
 
-sources.nyt.home.weight *= 4;
+const SCGS = {
+    left: [
+        sources.nyt.home,
+        sources.nyt.world,
+        sources.nyt.us,
+        sources.nyt.sunopn,
+        sources.ebsco.atl,
+    ],
+    center: [
+        sources.hill.news,
+        sources.hill.biz,
+        sources.csp.wtd,
+        sources.scotus,
+        sources.cfr,
+        sources.btp,
+    ],
+    spread: [
+        ...all(sources.pbs),
+        sources.wsj.world,
+        sources.wsj.usbiz,
+        sources.wsj.pol,
+        sources.wsj.usn,
+        ...all(sources.politico),
+        sources.econ.biz,
+        sources.econ.fx,
+        //sources.bul,
+    ],
+    right: [
+        sources.wsj.opn,
+        sources.cato,
+    ],
+}
 
 const LAYS = {
     pol: new Layout('Politics', [
         new View([
-            new Feed('left', [
-                sources.nyt.home,
-                sources.nyt.world,
-                sources.nyt.us,
-                sources.nyt.sunopn,
-                sources.ebsco.atl,
-            ]),
-            new Feed('center (ish)', [
-                sources.hill.news,
-                sources.hill.biz,
-                sources.csp.wtd,
-                sources.scotus,
-                sources.cfr,
-                sources.btp,
-            ]),
-            new Feed('spread', [
-                ...all(sources.pbs),
-                sources.wsj.world,
-                sources.wsj.usbiz,
-                sources.wsj.pol,
-                sources.wsj.usn,
-                ...all(sources.politico),
-                sources.econ.biz,
-                sources.econ.fx,
-                //sources.bul,
-            ]),
-            new Feed('right', [
-                sources.wsj.opn,
-                sources.cato,
-            ]),
+            new Feed('left', SCGS.left),
+            new Feed('center', SCGS.center),
+            new Feed('spread', SCGS.spread),
+            new Feed('right', SCGS.right),
         ]),
         new View([
-            new Feed('less biased', [
-                sources.scotus,
-                sources.hill.news,
-                sources.hill.biz,
-                sources.csp.wtd,
-                sources.scotus,
-                sources.cfr,
-                sources.btp,
-            ]),
-            new Feed('medium', [
-                ...all(sources.politico),
-                sources.wsj.world,
-                sources.wsj.usbiz,
-                sources.wsj.pol,
-                sources.wsj.usn,
-                sources.econ.biz,
-                sources.econ.fx,
-                ...all(sources.pbs),
-            ]),
-            new Feed('more biased', [
-                sources.wsj.opn,
-                sources.nyt.home,
-                sources.nyt.world,
-                sources.nyt.us,
-                sources.nyt.sunopn,
-                sources.ebsco.atl,
-                sources.cato,
-                //sources.bul,
-            ]),
+            new Feed('less biased', SCGS.center),
+            new Feed('medium', SCGS.spread),
+            new Feed('more biased', [...SCGS.left, ...SCGS.right]),
         ], [1, 1, 1]),
         new View([
-            new Feed('lower bias', [
-                sources.scotus,
-                sources.hill.news,
-                sources.hill.biz,
-                sources.csp.wtd,
-                ...all(sources.politico),
-                sources.wsj.world,
-                sources.wsj.usbiz,
-                sources.wsj.pol,
-                sources.wsj.usn,
-                sources.econ.biz,
-                sources.econ.fx,
-                ...all(sources.pbs),
-                sources.btp,
-            ]),
-            new Feed('higher bias', [
-                sources.wsj.opn,
-                sources.nyt.home,
-                sources.nyt.world,
-                sources.nyt.us,
-                sources.nyt.sunopn,
-                sources.ebsco.atl,
-                sources.cfr,
-                sources.cato,
-                //sources.bul,
-            ]),
+            new Feed('lower bias', [...SCGS.center, ...SCGS.spread]),
+            new Feed('higher bias', [...SCGS.left, ...SCGS.right]),
         ], [2, 1]),
     ]),
     fin: new Layout('Financials', [
@@ -731,11 +723,11 @@ const LAYS = {
                 sources.econ.fx,
             ]),
             new Feed('headlines & macro', [
-                sources.mw.brk,
+                sources.fin.mw.brk,
                 sources.wsj.markets,
                 sources.wsj.econ,
                 sources.nyt.econ,
-                sources.barr.pod,
+                sources.fin.barr.pod,
             ]),
             new Feed('businesses', [
                 sources.wsj.usbiz,
@@ -744,9 +736,8 @@ const LAYS = {
                 sources.nyt.tech,
                 sources.ebsco.forbes,
                 sources.ebsco.bloom,
-                sources.mw.rt,
-                sources.mw.urt,
-                sources.yahoo.fin,
+                sources.fin.mw.rt,
+                sources.fin.mw.urt,
                 sources.ars,
             ]),
         ]),

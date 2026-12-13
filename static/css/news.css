@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+html {
+  overflow-x: hidden;
+}
+
+.vw:hover {
+  text-decoration: underline;
+}
+
+.view {
+  flex-direction: row;
+}
+
+@media (0px <= width < 775px) {
+  .view:not(.scrn1) {
+    display: none;
+  }
+  .view.scrn1 {
+    display: flex;
+    margin: 0px 8px;
+  }
+}
+@media (775px <= width < 1050px) {
+  .view:not(.scrn2) {
+    display: none;
+  }
+  .view.scrn2 {
+    display: flex;
+    margin: 0px 8px;
+  }
+}
+@media (1050px <= width < 1450px) {
+  .view:not(.scrn3) {
+    display: none;
+  }
+  .view.scrn3 {
+    display: flex;
+    margin: 0px 8px;
+  }
+}
+@media (1450px <= width < calc(infinity * 1px)) {
+  .view:not(.scrn4) {
+    display: none;
+  }
+  .view.scrn4 {
+    display: flex;
+    margin: 0px 8px;
+  }
+}
+.card img, .card audio {
+  display: block;
+}
+
+.card img {
+  max-height: 250px;
+  max-width: 90%;
+  object-fit: contain;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.card audio {
+  width: 100%;
+}
+
+.feed {
+  margin: 4px;
+  min-width: 0;
+}
+
+.feedttl {
+  font-family: "Playfair Display", "Georgia";
+  font-style: italic;
+  text-align: center;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  font-size: 1.25em;
+}
+
+.card {
+  margin: 8px;
+  padding: 16px;
+  font-size: 0.8333333333em;
+  border-radius: 4px;
+  display: block;
+}
+.card :first-child {
+  margin-top: 0;
+}
+.card :last-child {
+  margin-bottom: 0;
+}
+
+.card:active, .card:active *, #vws {
+  background-color: dimgray !important;
+  color: snow;
+  text-decoration: none;
+}
+
+/*.card :first-child {
+    font-weight: bold;
+    font-size: 1.35em;
+    margin-bottom: 1em;
+}*/
+.card span {
+  display: block;
+}
+
+/*# sourceMappingURL=news.css.map */

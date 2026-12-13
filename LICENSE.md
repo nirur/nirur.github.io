@@ -1,10 +1,11 @@
-Inspired by the MIT License and Creative Commons licenses.
+Inspired by, and incorporating parts of, the MIT License and Creative Commons
+licenses.
 
-# COPYRIGHT
+# Copyright
 
 Copyright (c) Niranjan Rao.
 
-# DEFINITIONS
+# Definitions
 
 The term "Materials" is used to refer to any copy of this software and
 associated documentation files.
@@ -35,7 +36,7 @@ considered a derivative work of the Content Code; and any model whose
 development process incorporates a substantial portion of Non-Content Code is
 considered a derivative work of the Non-Content Code.
 
-# ATTRIBUTION
+# Attribution
 
 Any copy, distribution, publication, of this Software or any derivative works
 (including, but not limited to, revisions, edited versions, portions, or models
@@ -48,7 +49,7 @@ trained on this Software), must:
   this Software or derivative works of this Software may only be conducted with
   the express permission of the author(s) and copyright holder(s).
 
-# PERMISSIONS AND RESTRICTIONS
+# Permissions and restrictions
 
 All permissions granted below are free of charge; the exercise of any
 permission(s) below must accord with the attribution requirements above.
@@ -68,13 +69,13 @@ substantial portion thereof) to modify, edit, or produce derivative works for
 personal use only, provided these derivative works will not be distributed or
 published under any circumstances.
 
-# SPECIALLY LICENSED MATERIALS
+# Specially Licensed Materials
 
 Portions of these Materials have different licensing requirements than the
 Software. Information on these is given in the table below.
 
 <table>
-    <theat>
+    <thead>
         <tr>
             <th>Files</th>
             <th>License(s)</th>
@@ -103,9 +104,9 @@ Software. Information on these is given in the table below.
     </tbody>
 </table>
 
-# WARRANTY
+# Warranty
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THESE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER

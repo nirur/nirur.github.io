@@ -1,0 +1,133 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+html {
+  background-color: #fffff0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  font-family: "Newsreader", "Georgia", serif;
+}
+@media (width < 775px) {
+  body {
+    flex-direction: column;
+  }
+}
+@media (width >= 775px) {
+  body {
+    flex-direction: row;
+  }
+}
+
+a {
+  text-decoration: none;
+}
+a:hover, a:active {
+  text-decoration: underline;
+}
+a {
+  color: inherit;
+}
+a:not(.blanklk):not(.blanklk *) {
+  color: #2e86ab;
+}
+a:not(.blanklk):not(.blanklk *):focus, a:not(.blanklk):not(.blanklk *):active {
+  color: #f79256;
+}
+
+.navy:not([hidden]) {
+  font-family: "Courier Prime", "Menlo";
+  display: flex;
+  flex-direction: column;
+}
+
+.navy *, #main > * {
+  padding: 16px;
+}
+
+#first {
+  background-color: #bf211e;
+  color: #ffffff;
+}
+#first :hover {
+  background-color: #dd403a;
+}
+
+#second {
+  background-color: #fffff0;
+}
+#second :hover {
+  background-color: dimgray;
+  color: white;
+}
+#second {
+  position: sticky;
+  top: 16px;
+  border-style: double none double none;
+  border-width: 4px 0 4px 0;
+  border-color: black;
+  width: stretch;
+}
+#second > * {
+  flex: 1;
+  text-align: center;
+}
+
+@media (width < 775px) {
+  .navy * {
+    text-align: center;
+  }
+  .navy .hide {
+    display: none;
+  }
+}
+@media (width >= 775px) {
+  .navy .hamb {
+    display: none;
+  }
+  #second {
+    flex-direction: row;
+  }
+}
+img {
+  width: stretch;
+}
+
+header h1 {
+  font-family: "Playfair Display", "Newsreader", "Georgia", serif;
+  text-decoration: #dd403a underline dotted;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  text-align: inherit;
+  padding: initial;
+  border: none;
+  background-color: inherit;
+}
+
+.greenbg {
+  background-color: #697a21;
+  color: #fffff0;
+}
+
+.greenbord {
+  border-color: #697a21;
+}
+
+.redtxt {
+  color: #dd403a;
+}
+
+footer {
+  font-family: "Courier Prime", "Menlo";
+  font-style: italic;
+  background-color: #3e363f;
+  color: #ffffff;
+}
+
+/*# sourceMappingURL=default.css.map */
