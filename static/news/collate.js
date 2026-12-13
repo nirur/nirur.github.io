@@ -34,7 +34,7 @@ function petty_line(ln) {
         .replaceAll('&gt;', '>')
         .replaceAll('&quot;', '"');
     ln = DOMPurify.sanitize(ln);
-    return ln;
+    return parseh(ln).documentElement.innerText;
 }
 function gmedia(elm) {
     if (elm.media) {
